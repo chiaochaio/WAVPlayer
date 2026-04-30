@@ -37,9 +37,12 @@
             this.btnLoop = new System.Windows.Forms.Button();
             this.btnPlay = new System.Windows.Forms.Button();
             this.ofdWAVFile = new System.Windows.Forms.OpenFileDialog();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.grpSound = new System.Windows.Forms.GroupBox();
+            this.trackBarSound = new System.Windows.Forms.TrackBar();
             this.grpPath.SuspendLayout();
             this.grpButton.SuspendLayout();
+            this.grpSound.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.trackBarSound)).BeginInit();
             this.SuspendLayout();
             // 
             // grpPath
@@ -131,21 +134,32 @@
             // 
             this.ofdWAVFile.DefaultExt = "wav";
             // 
-            // groupBox1
+            // grpSound
             // 
-            this.groupBox1.Location = new System.Drawing.Point(12, 224);
-            this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(549, 82);
-            this.groupBox1.TabIndex = 2;
-            this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "groupBox1";
+            this.grpSound.BackColor = System.Drawing.SystemColors.Info;
+            this.grpSound.Controls.Add(this.trackBarSound);
+            this.grpSound.Font = new System.Drawing.Font("微軟正黑體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.grpSound.Location = new System.Drawing.Point(12, 224);
+            this.grpSound.Name = "grpSound";
+            this.grpSound.Size = new System.Drawing.Size(549, 99);
+            this.grpSound.TabIndex = 2;
+            this.grpSound.TabStop = false;
+            this.grpSound.Text = "音量大小";
+            // 
+            // trackBarSound
+            // 
+            this.trackBarSound.Location = new System.Drawing.Point(18, 37);
+            this.trackBarSound.Name = "trackBarSound";
+            this.trackBarSound.Size = new System.Drawing.Size(501, 56);
+            this.trackBarSound.TabIndex = 0;
+            this.trackBarSound.Scroll += new System.EventHandler(this.trackBarSound_Scroll);
             // 
             // frmWAVP
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(585, 318);
-            this.Controls.Add(this.groupBox1);
+            this.ClientSize = new System.Drawing.Size(585, 335);
+            this.Controls.Add(this.grpSound);
             this.Controls.Add(this.grpButton);
             this.Controls.Add(this.grpPath);
             this.Name = "frmWAVP";
@@ -155,6 +169,9 @@
             this.grpPath.ResumeLayout(false);
             this.grpPath.PerformLayout();
             this.grpButton.ResumeLayout(false);
+            this.grpSound.ResumeLayout(false);
+            this.grpSound.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.trackBarSound)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -170,7 +187,8 @@
         private System.Windows.Forms.Button btnLoop;
         private System.Windows.Forms.Button btnPlay;
         private System.Windows.Forms.TextBox txtPath;
-        private System.Windows.Forms.GroupBox groupBox1;
+        private System.Windows.Forms.GroupBox grpSound;
+        private System.Windows.Forms.TrackBar trackBarSound;
     }
 }
 

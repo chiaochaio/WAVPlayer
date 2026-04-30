@@ -9,6 +9,7 @@ using System.Media;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Runtime.InteropServices;
 
 namespace _1131418_杜語喬_WAVPlayer
 {
@@ -16,9 +17,17 @@ namespace _1131418_杜語喬_WAVPlayer
     {
         SoundPlayer player;
 
+        // Windows API 宣告 - 用於控制音量
+        [DllImport("winmm.dll")]
+        private static extern int waveOutSetVolume(IntPtr hwo, uint dwVolume);
+
         public frmWAVP()
         {
             InitializeComponent();
+            // 設定 TrackBar 的範圍
+            trackBarSound.Minimum = 0;
+            trackBarSound.Maximum = 100;
+            trackBarSound.Value = 100;
         }
 
         private bool IsValidAudioFile()
@@ -48,6 +57,19 @@ namespace _1131418_杜語喬_WAVPlayer
             return true;
         }
 
+        private void SetVolume(int volume)
+        {
+            // 確保音量值在 0-100 之間
+            volume = Math.Max(0, Math.Min(100, volume));
+
+            // 轉換為 Windows API 的音量值 (0-65535)
+            uint apiVolume = (uint)((volume / 100.0) * 65535);
+            // 兩聲道設定相同音量
+            uint bothChannels = apiVolume | (apiVolume << 16);
+
+            waveOutSetVolume(IntPtr.Zero, bothChannels);
+        }
+
         private void btnPlay_Click(object sender, EventArgs e)
         {
             if (!IsValidAudioFile())
@@ -55,6 +77,7 @@ namespace _1131418_杜語喬_WAVPlayer
 
             try
             {
+                SetVolume(trackBarSound.Value);
                 player = new SoundPlayer();  // 建立播放器物件
                 player.SoundLocation = txtPath.Text;
                 // 指定音效所在路徑檔名
@@ -83,6 +106,7 @@ namespace _1131418_杜語喬_WAVPlayer
 
             try
             {
+                SetVolume(trackBarSound.Value);
                 player = new SoundPlayer(txtPath.Text);
                 player.PlayLooping();
             }
@@ -115,6 +139,11 @@ namespace _1131418_杜語喬_WAVPlayer
         private void btnEnd_Click(object sender, EventArgs e)
         {
             Application.Exit();
+        }
+
+        private void trackBarSound_Scroll(object sender, EventArgs e)
+        {
+            SetVolume(trackBarSound.Value);
         }
 
         private void frmWAVP_FormClosing(object sender, FormClosingEventArgs e)
