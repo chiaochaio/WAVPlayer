@@ -27,7 +27,7 @@ namespace _1131418_杜語喬_WAVPlayer
             // 設定 TrackBar 的範圍
             trackBarSound.Minimum = 0;
             trackBarSound.Maximum = 100;
-            trackBarSound.Value = 100;
+            trackBarSound.Value = 50;
         }
 
         private bool IsValidAudioFile()
